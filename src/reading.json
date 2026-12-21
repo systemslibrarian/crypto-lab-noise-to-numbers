@@ -1,0 +1,26 @@
+[
+  {
+    "label": "Entropy-source requirements",
+    "citation": "Meltem Sönmez Turan, Elaine Barker, John Kelsey, Kerry McKay, Mary Baish, Michael Boyle. Recommendation for the Entropy Sources Used for Random Bit Generation. NIST SP 800-90B, NIST, 2018.",
+    "doi": "10.6028/NIST.SP.800-90B",
+    "catalogId": "CL11467",
+    "checkedUtc": "2026-12-21",
+    "note": "Final January 2018 publication underlying the lab’s pinned entropy-assessment evidence."
+  },
+  {
+    "label": "RBG construction classes",
+    "citation": "Elaine Barker, John Kelsey, Kerry McKay, Allen Roginsky, Meltem Sönmez Turan. Recommendation for Random Bit Generator (RBG) Constructions. NIST SP 800-90C, NIST, 2025.",
+    "doi": "10.6028/NIST.SP.800-90C",
+    "catalogId": "CL28404",
+    "checkedUtc": "2026-12-21",
+    "note": "Final September 2025 edition already linked by the construction-context section; this is distinct from the earlier public drafts."
+  },
+  {
+    "label": "Keccak permutation reference",
+    "citation": "National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, NIST, 2015.",
+    "doi": "10.6028/NIST.FIPS.202",
+    "catalogId": "CL11472",
+    "checkedUtc": "2026-12-21",
+    "note": "Defines the Keccak-f[1600] permutation; the lab describes its conditioning construction separately."
+  }
+]

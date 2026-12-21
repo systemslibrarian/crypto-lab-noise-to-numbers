@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "npm run reading:check && tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -17,7 +17,9 @@
     "fixtures:verify": "node scripts/verify-fixtures.ts",
     "mutate": "node scripts/mutate.mjs",
     "comparison:record": "node scripts/compare-assessments.ts --write",
-    "comparison:verify": "node scripts/compare-assessments.ts --verify"
+    "comparison:verify": "node scripts/compare-assessments.ts --verify",
+    "reading:check": "node scripts/reading-sync.mjs check",
+    "reading:write": "node scripts/reading-sync.mjs write"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

@@ -357,3 +357,15 @@ npm run comparison:verify -- --fork ../entropy-fork --theseus ../theseus
 ```
 
 The verifier regenerates all seven inputs, checks their SHA-256 hashes, reruns both tools, requires all ten estimators, and compares every figure to the recorded value with an absolute tolerance of 1e-9 bits/sample. Binary hashes describe the recorded build; rebuilt binaries may differ across compilers. Recording a new result is an explicit `comparison:record` operation, never an automatic repair of failed evidence. The dedicated comparison workflow runs this check on pushes and pull requests. Every input is public, simulated or deterministic, and **never key material**.
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **Entropy-source requirements.** Meltem Sönmez Turan, Elaine Barker, John Kelsey, Kerry McKay, Mary Baish, Michael Boyle. Recommendation for the Entropy Sources Used for Random Bit Generation. NIST SP 800-90B, NIST, 2018. [doi:10.6028/NIST.SP.800-90B](https://doi.org/10.6028/NIST.SP.800-90B). Final January 2018 publication underlying the lab’s pinned entropy-assessment evidence.
+- **RBG construction classes.** Elaine Barker, John Kelsey, Kerry McKay, Allen Roginsky, Meltem Sönmez Turan. Recommendation for Random Bit Generator (RBG) Constructions. NIST SP 800-90C, NIST, 2025. [doi:10.6028/NIST.SP.800-90C](https://doi.org/10.6028/NIST.SP.800-90C). Final September 2025 edition already linked by the construction-context section; this is distinct from the earlier public drafts.
+- **Keccak permutation reference.** National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, NIST, 2015. [doi:10.6028/NIST.FIPS.202](https://doi.org/10.6028/NIST.FIPS.202). Defines the Keccak-f[1600] permutation; the lab describes its conditioning construction separately.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
