@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T10:40:22.636191+00:00",
+  "checkedUtc": "2026-12-22T01:30:20.572389+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -31,8 +31,8 @@
       "editionNote": "Visible author names follow the official NIST landing page; Crossref author spellings and name variants are retained separately. The final publication is cited, not a draft."
     },
     {
-      "catalogId": "CL28404",
-      "catalogRowAtCheck": 54305,
+      "catalogId": "CL11480",
+      "catalogRowAtCheck": 35046,
       "doi": "10.6028/NIST.SP.800-90C",
       "crossrefDoi": "10.6028/nist.sp.800-90c",
       "title": "Recommendation for Random Bit Generator (RBG) Constructions",
@@ -54,7 +54,9 @@
         "Allen Roginsky",
         "Meltem Sönmez Turan"
       ],
-      "editionNote": "Visible author names follow the official NIST landing page; Crossref author spellings and name variants are retained separately. The final publication is cited, not a draft."
+      "editionNote": "Visible author names follow the official NIST landing page; Crossref author spellings and name variants are retained separately. The final publication is cited, not a draft.",
+      "previousCatalogId": "CL28404",
+      "catalogIdentityStatus": "Canonical work identity CL11480 replaces retired duplicate CL28404. The canonical catalog DOI field names the fourth public draft (10.6028/nist.sp.800-90c.4pd); this reading cites the separately verified final September 2025 edition at its final DOI. Catalog DOI/edition discrepancy remains unresolved; no byte equivalence inferred."
     },
     {
       "catalogId": "CL11472",
@@ -80,6 +82,63 @@
       "officialSource": "https://csrc.nist.gov/pubs/fips/202/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.202",
       "note": null
+    },
+    {
+      "doi": "10.6028/NIST.FIPS.180-4",
+      "crossrefDoi": "10.6028/nist.fips.180-4",
+      "title": "Secure Hash Standard (SHS)",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "editors": [],
+      "year": 2015,
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "citation": "National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015.",
+      "officialSource": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.180-4",
+      "catalogId": "CL18621",
+      "checkedUtc": "2026-12-22T01:30:20.572362+00:00",
+      "catalogRowAtCheck": 43654,
+      "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
     }
-  ]
+  ],
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T01:30:20.572383+00:00",
+    "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+    "records": [
+      {
+        "doi": "10.6028/NIST.SP.800-90B",
+        "catalogId": "CL11467",
+        "catalogRowAtCheck": 35033,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "Final January 2018 publication underlying the lab’s pinned entropy-assessment evidence."
+      },
+      {
+        "doi": "10.6028/NIST.SP.800-90C",
+        "catalogId": "CL11480",
+        "catalogRowAtCheck": 35046,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Canonical work identity CL11480 replaces retired duplicate CL28404. The canonical catalog DOI field names the fourth public draft (10.6028/nist.sp.800-90c.4pd); this reading cites the separately verified final September 2025 edition at its final DOI. Catalog DOI/edition discrepancy remains unresolved; no byte equivalence inferred.",
+        "selectionReason": "Final September 2025 edition already linked by the construction-context section; this is distinct from the earlier public drafts."
+      },
+      {
+        "doi": "10.6028/NIST.FIPS.202",
+        "catalogId": "CL11472",
+        "catalogRowAtCheck": 35038,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "Defines the Keccak-f[1600] permutation; the lab describes its conditioning construction separately."
+      },
+      {
+        "doi": "10.6028/NIST.FIPS.180-4",
+        "catalogId": "CL18621",
+        "catalogRowAtCheck": 43654,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "Defines SHA-256, used by the published counter-stream control in the entropy-assessment comparison. A correct hash implementation and statistically convincing output do not establish an unpredictable noise source."
+      }
+    ]
+  },
+  "enrichmentScope": "Minimum-four current Master Catalog work selection, preferring original construction publications and authoritative specifications for actual components. Published editions and unresolved catalog edition discrepancies disclosed; bibliography-only changes do not confer scientific review credit."
 }
