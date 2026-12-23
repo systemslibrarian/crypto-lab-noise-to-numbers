@@ -8,6 +8,33 @@
     "note": "Final January 2018 publication underlying the lab’s pinned entropy-assessment evidence."
   },
   {
+    "label": "Where the non-IID estimators go wrong",
+    "citation": "Shuangyi Zhu, Yuan Ma, Tianyu Chen, Jingqiang Lin, Jiwu Jing. Analysis and Improvement of Entropy Estimators in NIST SP 800-90B for Non-IID Entropy Sources. IACR Transactions on Symmetric Cryptology 2017(3), pp. 151–168, 2017.",
+    "doi": "10.46586/tosc.v2017.i3.151-168",
+    "catalogId": "CL001",
+    "checkedUtc": "2026-12-23",
+    "note": "Proves that two of the non-IID track’s estimators, the Collision and Compression estimates, can give significant underestimates, and proposes a new estimator built on a min-entropy formula from conditional probability. Read it beside Act 3, where each of the ten estimators reports its own figure and the lowest one becomes the assessed figure."
+  },
+  {
+    "label": "Predictable keys after the Debian OpenSSL bug",
+    "citation": "Scott Yilek, Eric Rescorla, Hovav Shacham, Brandon Enright, Stefan Savage. When Private Keys are Public: Results from the 2008 Debian OpenSSL Vulnerability. ACM Internet Measurement Conference (IMC 2009), pp. 15–27, 2009.",
+    "doi": "10.1145/1644893.1644896",
+    "catalogId": "CL21380",
+    "checkedUtc": "2026-12-23",
+    "note": "Follows the aftermath of the Debian OpenSSL bug, under which affected systems generated predictable random numbers and key pairs: daily scans of over 50,000 TLS web servers found 751 with vulnerable certificates, slow fixing, and certificate authorities still issuing certificates for weak keys. It is the first incident in this lab’s Why it matters box."
+  },
+  {
+    "label": "Weak keys from too little entropy",
+    "citation": "Nadia Heninger, Zakir Durumeric, Eric Wustrow, J. Alex Halderman. Mining Your Ps and Qs: Detection of Widespread Weak Keys in Network Devices. 21st USENIX Security Symposium, 2012.",
+    "doi": null,
+    "officialSource": "https://www.usenix.org/conference/usenixsecurity12/technical-sessions/presentation/heninger",
+    "linkLabel": "USENIX Security 2012 paper",
+    "noDoiReason": "USENIX Security papers are published without DOIs; the conference presentation page is the official source. OpenAlex (W2134101189) lists the paper with no DOI.",
+    "catalogId": "CL21358",
+    "checkedUtc": "2026-12-23",
+    "note": "An internet-wide survey of TLS and SSH servers that obtained RSA private keys for 0.50% of TLS hosts, because their public keys shared factors through entropy problems at key generation, mostly on headless and embedded devices; it traces one cause to a boot-time entropy hole in the Linux random number generator. It is the survey quoted in this lab’s Why it matters box."
+  },
+  {
     "label": "RBG construction classes",
     "citation": "Elaine Barker, John Kelsey, Kerry McKay, Allen Roginsky, Meltem Sönmez Turan. Recommendation for Random Bit Generator (RBG) Constructions. NIST SP 800-90C, NIST, 2025.",
     "doi": "10.6028/NIST.SP.800-90C",

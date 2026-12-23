@@ -100,6 +100,42 @@
       "checkedUtc": "2026-12-22T01:30:20.572362+00:00",
       "catalogRowAtCheck": 43654,
       "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
+    },
+    {
+      "catalogId": "CL001",
+      "doi": "10.46586/tosc.v2017.i3.151-168",
+      "title": "Analysis and Improvement of Entropy Estimators in NIST SP 800-90B for Non-IID Entropy Sources",
+      "authors": [
+        "Shuangyi Zhu",
+        "Yuan Ma",
+        "Tianyu Chen",
+        "Jingqiang Lin",
+        "Jiwu Jing"
+      ],
+      "year": 2017,
+      "venue": "IACR Transactions on Symmetric Cryptology",
+      "pages": "151–168",
+      "citation": "Shuangyi Zhu, Yuan Ma, Tianyu Chen, Jingqiang Lin, Jiwu Jing. Analysis and Improvement of Entropy Estimators in NIST SP 800-90B for Non-IID Entropy Sources. IACR Transactions on Symmetric Cryptology 2017(3), pp. 151–168, 2017.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tosc.v2017.i3.151-168",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "catalogId": "CL21380",
+      "doi": "10.1145/1644893.1644896",
+      "title": "When Private Keys are Public: Results from the 2008 Debian OpenSSL Vulnerability",
+      "authors": [
+        "Scott Yilek",
+        "Eric Rescorla",
+        "Hovav Shacham",
+        "Brandon Enright",
+        "Stefan Savage"
+      ],
+      "year": 2009,
+      "venue": "ACM Internet Measurement Conference (IMC 2009)",
+      "pages": "15–27",
+      "citation": "Scott Yilek, Eric Rescorla, Hovav Shacham, Brandon Enright, Stefan Savage. When Private Keys are Public: Results from the 2008 Debian OpenSSL Vulnerability. ACM Internet Measurement Conference (IMC 2009), pp. 15–27, 2009.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/1644893.1644896",
+      "checkedUtc": "2026-12-23"
     }
   ],
   "catalogSelection": {

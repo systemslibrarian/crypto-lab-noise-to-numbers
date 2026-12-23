@@ -217,16 +217,34 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Standards for the entropy-source, construction-context and permutation references in this lab.</p>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
     <ul role="list">
-      <li role="listitem"><strong>Entropy-source requirements.</strong> Meltem Sönmez Turan, Elaine Barker, John Kelsey, Kerry McKay, Mary Baish, Michael Boyle. Recommendation for the Entropy Sources Used for Random Bit Generation. NIST SP 800-90B, NIST, 2018. <a href="https://doi.org/10.6028/NIST.SP.800-90B" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-90B</a>. Final January 2018 publication underlying the lab’s pinned entropy-assessment evidence.</li>
-      <li role="listitem"><strong>RBG construction classes.</strong> Elaine Barker, John Kelsey, Kerry McKay, Allen Roginsky, Meltem Sönmez Turan. Recommendation for Random Bit Generator (RBG) Constructions. NIST SP 800-90C, NIST, 2025. <a href="https://doi.org/10.6028/NIST.SP.800-90C" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-90C</a>. Final September 2025 edition already linked by the construction-context section; this is distinct from the earlier public drafts.</li>
-      <li role="listitem"><strong>Keccak permutation reference.</strong> National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, NIST, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.202" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.202</a>. Defines the Keccak-f[1600] permutation; the lab describes its conditioning construction separately.</li>
-      <li role="listitem"><strong>SHA-256 function specification.</strong> National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. Defines SHA-256, used by the published counter-stream control in the entropy-assessment comparison. A correct hash implementation and statistically convincing output do not establish an unpredictable noise source.</li>
+      <li><strong>Entropy-source requirements.</strong> Meltem Sönmez Turan, Elaine Barker, John Kelsey, Kerry McKay, Mary Baish, Michael Boyle. Recommendation for the Entropy Sources Used for Random Bit Generation. NIST SP 800-90B, NIST, 2018. <a href="https://doi.org/10.6028/NIST.SP.800-90B" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-90B</a>. Final January 2018 publication underlying the lab’s pinned entropy-assessment evidence.</li>
+      <li><strong>Where the non-IID estimators go wrong.</strong> Shuangyi Zhu, Yuan Ma, Tianyu Chen, Jingqiang Lin, Jiwu Jing. Analysis and Improvement of Entropy Estimators in NIST SP 800-90B for Non-IID Entropy Sources. IACR Transactions on Symmetric Cryptology 2017(3), pp. 151–168, 2017. <a href="https://doi.org/10.46586/tosc.v2017.i3.151-168" target="_blank" rel="noopener noreferrer">doi:10.46586/tosc.v2017.i3.151-168</a>. Proves that two of the non-IID track’s estimators, the Collision and Compression estimates, can give significant underestimates, and proposes a new estimator built on a min-entropy formula from conditional probability. Read it beside Act 3, where each of the ten estimators reports its own figure and the lowest one becomes the assessed figure.</li>
+      <li><strong>Predictable keys after the Debian OpenSSL bug.</strong> Scott Yilek, Eric Rescorla, Hovav Shacham, Brandon Enright, Stefan Savage. When Private Keys are Public: Results from the 2008 Debian OpenSSL Vulnerability. ACM Internet Measurement Conference (IMC 2009), pp. 15–27, 2009. <a href="https://doi.org/10.1145/1644893.1644896" target="_blank" rel="noopener noreferrer">doi:10.1145/1644893.1644896</a>. Follows the aftermath of the Debian OpenSSL bug, under which affected systems generated predictable random numbers and key pairs: daily scans of over 50,000 TLS web servers found 751 with vulnerable certificates, slow fixing, and certificate authorities still issuing certificates for weak keys. It is the first incident in this lab’s Why it matters box.</li>
+      <li><strong>Weak keys from too little entropy.</strong> Nadia Heninger, Zakir Durumeric, Eric Wustrow, J. Alex Halderman. Mining Your Ps and Qs: Detection of Widespread Weak Keys in Network Devices. 21st USENIX Security Symposium, 2012. <a href="https://www.usenix.org/conference/usenixsecurity12/technical-sessions/presentation/heninger" target="_blank" rel="noopener noreferrer">USENIX Security 2012 paper</a>. An internet-wide survey of TLS and SSH servers that obtained RSA private keys for 0.50% of TLS hosts, because their public keys shared factors through entropy problems at key generation, mostly on headless and embedded devices; it traces one cause to a boot-time entropy hole in the Linux random number generator. It is the survey quoted in this lab’s Why it matters box.</li>
+      <li><strong>RBG construction classes.</strong> Elaine Barker, John Kelsey, Kerry McKay, Allen Roginsky, Meltem Sönmez Turan. Recommendation for Random Bit Generator (RBG) Constructions. NIST SP 800-90C, NIST, 2025. <a href="https://doi.org/10.6028/NIST.SP.800-90C" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-90C</a>. Final September 2025 edition already linked by the construction-context section; this is distinct from the earlier public drafts.</li>
+      <li><strong>Keccak permutation reference.</strong> National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, NIST, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.202" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.202</a>. Defines the Keccak-f[1600] permutation; the lab describes its conditioning construction separately.</li>
+      <li><strong>SHA-256 function specification.</strong> National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. Defines SHA-256, used by the published counter-stream control in the entropy-assessment comparison. A correct hash implementation and statistically convincing output do not establish an unpredictable noise source.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-quantum-entropy/">Quantum Entropy</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-drbg-arena/">DRBG Arena</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-entropy-collapse/">Entropy Collapse</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-good-randomness/">Good Randomness</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-otp-vault/">OTP Vault</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 <footer class="scripture-footer">
         <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>

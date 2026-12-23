@@ -228,23 +228,6 @@ npm run fixtures:verify   # regenerate and re-measure, failing on any disagreeme
 
 ---
 
-## Related Demos
-
-- [crypto-lab-quantum-entropy](https://systemslibrarian.github.io/crypto-lab-quantum-entropy/)
-  — the other half of the stack: a modelled QRNG, min-entropy accounting,
-  von Neumann debiasing, a Toeplitz extractor, and the SP 800-90B §4.4 health
-  tests. Where this lab *assesses a file*, that one *runs the pipeline*.
-- [crypto-lab-drbg-arena](https://systemslibrarian.github.io/crypto-lab-drbg-arena/)
-  — what happens after the entropy source: HMAC_DRBG, CTR_DRBG and Hash_DRBG,
-  with live SP 800-22 statistical tests. The contrast with this lab is the
-  point: SP 800-22 tests a *bit string*, SP 800-90B assesses a *source*.
-- [crypto-lab-entropy-collapse](https://systemslibrarian.github.io/crypto-lab-entropy-collapse/)
-  — the failure mode where the generator is flawless and the *seed* is not.
-- [crypto-lab-otp-vault](https://systemslibrarian.github.io/crypto-lab-otp-vault/)
-  — the one-time pad and the two-time-pad attack in full.
-
----
-
 ## Build & Verify
 
 **Exact Markov parity lesson.** The conditioning tab also executes the signed
@@ -362,11 +345,28 @@ The verifier regenerates all seven inputs, checks their SHA-256 hashes, reruns b
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **Entropy-source requirements.** Meltem Sönmez Turan, Elaine Barker, John Kelsey, Kerry McKay, Mary Baish, Michael Boyle. Recommendation for the Entropy Sources Used for Random Bit Generation. NIST SP 800-90B, NIST, 2018. [doi:10.6028/NIST.SP.800-90B](https://doi.org/10.6028/NIST.SP.800-90B). Final January 2018 publication underlying the lab’s pinned entropy-assessment evidence.
+- **Where the non-IID estimators go wrong.** Shuangyi Zhu, Yuan Ma, Tianyu Chen, Jingqiang Lin, Jiwu Jing. Analysis and Improvement of Entropy Estimators in NIST SP 800-90B for Non-IID Entropy Sources. IACR Transactions on Symmetric Cryptology 2017(3), pp. 151–168, 2017. [doi:10.46586/tosc.v2017.i3.151-168](https://doi.org/10.46586/tosc.v2017.i3.151-168). Proves that two of the non-IID track’s estimators, the Collision and Compression estimates, can give significant underestimates, and proposes a new estimator built on a min-entropy formula from conditional probability. Read it beside Act 3, where each of the ten estimators reports its own figure and the lowest one becomes the assessed figure.
+- **Predictable keys after the Debian OpenSSL bug.** Scott Yilek, Eric Rescorla, Hovav Shacham, Brandon Enright, Stefan Savage. When Private Keys are Public: Results from the 2008 Debian OpenSSL Vulnerability. ACM Internet Measurement Conference (IMC 2009), pp. 15–27, 2009. [doi:10.1145/1644893.1644896](https://doi.org/10.1145/1644893.1644896). Follows the aftermath of the Debian OpenSSL bug, under which affected systems generated predictable random numbers and key pairs: daily scans of over 50,000 TLS web servers found 751 with vulnerable certificates, slow fixing, and certificate authorities still issuing certificates for weak keys. It is the first incident in this lab’s Why it matters box.
+- **Weak keys from too little entropy.** Nadia Heninger, Zakir Durumeric, Eric Wustrow, J. Alex Halderman. Mining Your Ps and Qs: Detection of Widespread Weak Keys in Network Devices. 21st USENIX Security Symposium, 2012. [USENIX Security 2012 paper](https://www.usenix.org/conference/usenixsecurity12/technical-sessions/presentation/heninger). An internet-wide survey of TLS and SSH servers that obtained RSA private keys for 0.50% of TLS hosts, because their public keys shared factors through entropy problems at key generation, mostly on headless and embedded devices; it traces one cause to a boot-time entropy hole in the Linux random number generator. It is the survey quoted in this lab’s Why it matters box.
 - **RBG construction classes.** Elaine Barker, John Kelsey, Kerry McKay, Allen Roginsky, Meltem Sönmez Turan. Recommendation for Random Bit Generator (RBG) Constructions. NIST SP 800-90C, NIST, 2025. [doi:10.6028/NIST.SP.800-90C](https://doi.org/10.6028/NIST.SP.800-90C). Final September 2025 edition already linked by the construction-context section; this is distinct from the earlier public drafts.
 - **Keccak permutation reference.** National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, NIST, 2015. [doi:10.6028/NIST.FIPS.202](https://doi.org/10.6028/NIST.FIPS.202). Defines the Keccak-f[1600] permutation; the lab describes its conditioning construction separately.
 - **SHA-256 function specification.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). Defines SHA-256, used by the published counter-stream control in the entropy-assessment comparison. A correct hash implementation and statistically convincing output do not establish an unpredictable noise source.
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Quantum Entropy](https://systemslibrarian.github.io/crypto-lab-quantum-entropy/)
+- [DRBG Arena](https://systemslibrarian.github.io/crypto-lab-drbg-arena/)
+- [Entropy Collapse](https://systemslibrarian.github.io/crypto-lab-entropy-collapse/)
+- [Good Randomness](https://systemslibrarian.github.io/crypto-lab-good-randomness/)
+- [OTP Vault](https://systemslibrarian.github.io/crypto-lab-otp-vault/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
