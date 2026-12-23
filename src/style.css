@@ -96,7 +96,7 @@ body {
 #app {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 0 clamp(1rem, 3vw, 2rem) 3rem;
+  padding: 0 clamp(1rem, 3vw, 2rem);
 }
 #app p { margin: 0 0 0.8rem; }
 #app h2 { font-size: clamp(1.1rem, 2.2vw, 1.4rem); margin: 0 0 0.6rem; line-height: 1.25; }
@@ -118,7 +118,7 @@ body {
 }
 
 /* ── The standardized hero (§3.1) ─────────────────────────────────────────── */
-.cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 1.5rem;}
+.cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 1.5rem;padding:1.25rem 0 1.5rem;border-bottom:1px solid var(--border);}
 .cl-hero-main{flex:1 1 22rem;min-width:min(100%,20rem);}
 .cl-hero-title{margin:0;font-size:clamp(1.6rem,3.8vw,2.7rem);font-weight:700;line-height:1.1;letter-spacing:.01em;}
 .cl-hero-sub{margin:.4rem 0 0;font-size:clamp(.9rem,1.6vw,1.05rem);letter-spacing:.01em;color:var(--text-dim);}
@@ -126,40 +126,75 @@ body {
 .cl-hero-why{flex:0 1 min(40%,26rem);min-width:min(100%,15rem);border:1px solid var(--border-strong);border-radius:10px;padding:.85rem 1.05rem;background:color-mix(in oklab,var(--accent) 6%,var(--bg-raised));}
 .cl-hero-why-label{display:block;font-size:.68rem;font-weight:700;letter-spacing:.14em;color:var(--accent);}
 .cl-hero-why-text{margin:.35rem 0 0;font-size:.95rem;line-height:1.5;color:var(--text-dim);}
-@media (max-width:640px){.cl-hero{flex-direction:column;}.cl-hero-why{flex-basis:auto;width:100%;}}
+@media (max-width:640px){.cl-hero{flex-direction:column;}.cl-hero-main{flex-basis:auto;min-width:0;}.cl-hero-why{flex-basis:auto;width:100%;}}
 
-/* ── Tabs ─────────────────────────────────────────────────────────────────── */
-.tabs { margin: 1.2rem 0 1rem; }
-.tab-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-.tab-btn {
-  font: inherit;
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  padding: 0.5rem 0.8rem;
-  min-height: 2.4rem;
+/* ── The exhibit strip (the tab list) ───────────────────────────────────── */
+/* --strip-line is the cell boundary: --border-strong, which the non-text
+   contrast gate measures at 4.67:1 on the page, 4.04:1 on a cell and 3.65:1
+   on a hovered cell. Each cell draws real top and left borders (the gate
+   measures borders, not box-shadow); the list draws the right and bottom
+   edge, so every cell keeps a 3:1 edge. */
+.exhibit-strip { --strip-line: var(--border-strong); margin: 1.25rem 0; }
+.exhibit-strip > ol,
+.exhibit-strip[role="tablist"] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
   border-radius: 8px;
-  /* A visible boundary in BOTH states: the unselected button draws its edge
-     from --border-strong rather than dissolving into the card, which is the
-     1.4.11 defect most of this fleet carries. */
-  border: 1px solid var(--border-strong);
+  overflow: hidden;
+}
+.exhibit-strip > ol { margin: 0; }
+.exhibit-strip > ol > li { display: flex; }
+.exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-top: 1px solid var(--strip-line);
+  border-left: 1px solid var(--strip-line);
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
   background: var(--surface);
-  color: var(--text-dim);
+  color: var(--text);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
   cursor: pointer;
 }
-.tab-btn:hover { background: var(--surface-2); color: var(--text); border-color: var(--text-muted); }
-.tab-btn[aria-selected='true'] {
-  background: var(--accent);
-  color: var(--accent-ink);
-  border-color: var(--accent-ink);
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+/* #app's focus ring sits 2px outside a control; the strip clips its cells
+   (overflow: hidden), so its ring is drawn inside the cell. */
+#app .exhibit-strip .exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 0; }
+.exhibit-strip-item[aria-selected="true"],
+.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
+.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--accent); }
+@media (max-width: 760px) {
+  .exhibit-strip > ol,
+  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd),
+  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
 /* ── Panels and cards ─────────────────────────────────────────────────────── */
-.panel { padding-top: 0.5rem; }
+.panel {
+  padding-top: 0.5rem;
+  /* A click on its strip cell brings the panel's top to just under the sticky top bar. */
+  scroll-margin-top: 4.5rem;
+}
 .card {
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -432,14 +467,6 @@ dl.kv { display: grid; grid-template-columns: minmax(9rem, auto) 1fr; gap: 0.3re
 dl.kv dt { color: var(--text-muted); }
 dl.kv dd { margin: 0; color: var(--text-dim); font-family: var(--mono); font-size: 0.82rem; overflow-wrap: anywhere; }
 
-/* ── Scripture footer (§3.3) ──────────────────────────────────────────────── */
-.scripture-footer {
-  margin-top: 2.5rem;
-  padding-top: 1.1rem;
-  border-top: 1px solid var(--border);
-}
-.scripture-footer p { margin: 0; font-size: 0.86rem; color: var(--text-muted); font-style: italic; }
-
 /* Motion is only ever a response to an action here, and there is no idle or
    looping animation anywhere. The two transitions that exist (the loop marker
    and the ledger bars) are cancelled for a reduced-motion reader, and because
@@ -463,19 +490,39 @@ dl.kv dd { margin: 0; color: var(--text-dim); font-family: var(--mono); font-siz
 #parity-panel select { display: block; width: 100%; max-width: 100%; margin-bottom: 1rem; }
 #parity-panel label { display: block; }
 
-#further-reading, #further-reading * { box-sizing: border-box; }
+/* ── The end of the page: Further reading, Related demos, the verse (§3.3) ── */
+/* All three sit after <main> inside #app, so they share its column. Selectors
+   that would lose to the #app base rules (#app p, #app h2, #app a) carry #app. */
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
 #further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--surface);
-  color: var(--text);
-  overflow-wrap: anywhere;
 }
-#further-reading h2 { margin-top: 0; }
-#further-reading ul { padding-left: 1.25rem; }
-#further-reading li + li { margin-top: 0.9rem; }
+#further-reading h2,
+#app .related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
 #further-reading a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.12em; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+#app .related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--accent);
+  text-decoration: none;
+}
+#app .related-demos a:hover,
+#app .related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
+#app .scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}

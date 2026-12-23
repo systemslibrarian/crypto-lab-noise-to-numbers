@@ -86,13 +86,22 @@ function mount(manifest: Manifest): void {
   };
 
   for (const [i, tab] of tabs.entries()) {
-    tab.addEventListener('click', () => activate(tab.dataset.panel as PanelName, false));
-    // Arrow-key navigation, which is what a tablist is expected to support.
+    tab.addEventListener('click', () => {
+      activate(tab.dataset.panel as PanelName, false);
+      // A click on a strip cell also brings its panel's top to just under the
+      // sticky top bar (the panel's scroll-margin-top). Only on a click: arrow
+      // keys keep the focused tab in view, and the first load does not scroll.
+      document.getElementById(`panel-${tab.dataset.panel}`)?.scrollIntoView({ block: 'start' });
+    });
+    // Arrow keys, Home and End, which is what a tablist is expected to support.
     tab.addEventListener('keydown', (ev) => {
-      const delta = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0;
-      if (delta === 0) return;
+      let next: HTMLButtonElement | undefined;
+      if (ev.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+      else if (ev.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+      else if (ev.key === 'Home') next = tabs[0];
+      else if (ev.key === 'End') next = tabs[tabs.length - 1];
+      if (!next) return;
       ev.preventDefault();
-      const next = tabs[(i + delta + tabs.length) % tabs.length];
       activate(next.dataset.panel as PanelName, true);
     });
   }
@@ -106,6 +115,8 @@ function mount(manifest: Manifest): void {
 function renderManifestFailure(problems: string[]): void {
   const main = document.querySelector('main');
   if (!main) return;
+  // The honesty panel sits at the end of <main> and stays on screen.
+  const honesty = main.querySelector('.honesty');
   main.replaceChildren(
     el(
       'div',
@@ -136,6 +147,7 @@ function renderManifestFailure(problems: string[]): void {
       )
     )
   );
+  if (honesty) main.append(honesty);
   for (const t of document.querySelectorAll<HTMLButtonElement>('.tab-btn')) t.disabled = true;
   const list = document.getElementById('honesty-list');
   if (list) renderHonesty(list);

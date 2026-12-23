@@ -304,12 +304,6 @@ these numbers — was false.
 | Descriptive analysis | 1,000,000 samples in a Web Worker, with progress and cancellation; 16 MB input cap |
 | Native assessment (not in the browser) | 0.21–0.27 s at 1 bit/sample, 5.1–5.5 s at 8 bits/sample; 19.9 MB and 325 MB peak RSS respectively — see [SPIKE.md](SPIKE.md) |
 
----
-
-*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## System construction bridge
 
 The live demo now links the [SP 800-90C final](https://csrc.nist.gov/pubs/sp/800/90/c/final) construction classes to source health, conditioning and fresh-input dependencies. DRBG Arena’s class chooser is a source-request model, not a validated RBG or a replacement for the existing compromise experiments.
@@ -370,3 +364,9 @@ The research papers and specifications behind this lab: where each construction 
 <!-- END GENERATED RELATED DEMOS -->
 
 The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+---
+
+*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*

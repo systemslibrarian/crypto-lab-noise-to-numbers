@@ -187,14 +187,14 @@
         </aside>
       </div>
 
-      <nav class="tabs" aria-label="Exhibits">
-        <div class="tab-list" role="tablist" aria-label="Noise to Numbers exhibits">
-          <button class="tab-btn" role="tab" id="tab-source" aria-selected="true" aria-controls="panel-source" data-panel="source">1 · Meet the Source</button>
-          <button class="tab-btn" role="tab" id="tab-inspect" aria-selected="false" aria-controls="panel-inspect" data-panel="inspect" tabindex="-1">2 · Inspect Raw Samples</button>
-          <button class="tab-btn" role="tab" id="tab-assess" aria-selected="false" aria-controls="panel-assess" data-panel="assess" tabindex="-1">3 · Assess Min-Entropy</button>
-          <button class="tab-btn" role="tab" id="tab-break" aria-selected="false" aria-controls="panel-break" data-panel="break" tabindex="-1">4 · Break the Stream</button>
-          <button class="tab-btn" role="tab" id="tab-condition" aria-selected="false" aria-controls="panel-condition" data-panel="condition" tabindex="-1">5 · Follow Conditioning</button>
-          <button class="tab-btn" role="tab" id="tab-pad" aria-selected="false" aria-controls="panel-pad" data-panel="pad" tabindex="-1">6 · One-Time Pad</button>
+      <nav aria-label="Exhibits">
+        <div class="tab-list exhibit-strip" role="tablist" aria-label="Noise to Numbers exhibits">
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-source" aria-selected="true" aria-controls="panel-source" data-panel="source"><span class="exhibit-strip-num" aria-hidden="true">01</span> Meet the Source</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-inspect" aria-selected="false" aria-controls="panel-inspect" data-panel="inspect" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">02</span> Inspect Raw Samples</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-assess" aria-selected="false" aria-controls="panel-assess" data-panel="assess" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">03</span> Assess Min-Entropy</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-break" aria-selected="false" aria-controls="panel-break" data-panel="break" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">04</span> Break the Stream</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-condition" aria-selected="false" aria-controls="panel-condition" data-panel="condition" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">05</span> Follow Conditioning</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-pad" aria-selected="false" aria-controls="panel-pad" data-panel="pad" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">06</span> One-Time Pad</button>
         </div>
       </nav>
 
@@ -206,12 +206,11 @@
         <section id="panel-condition" class="panel" role="tabpanel" aria-labelledby="tab-condition" tabindex="0" hidden></section>
         <section id="panel-pad" class="panel" role="tabpanel" aria-labelledby="tab-pad" tabindex="0" hidden></section>
       <section class="research-context" id="rbg-constructions" style="padding:1.25rem;margin-top:1.5rem;line-height:1.7"><h2>Connect source evidence to RBG construction</h2><p><a style="color:inherit;text-decoration:underline" href="https://systemslibrarian.github.io/crypto-lab-drbg-arena/#construction-context">DRBG Arena’s 90C class chooser</a> distinguishes RBG1 external one-time initialization, RBG2 entropy-backed DRBGs, RBG3 full-entropy constructions and same-platform RBGC trees. These names describe system requirements, not certification of this browser model. Preserve source-health and entropy-accounting evidence; conditioning or deterministic expansion cannot create entropy. See <a style="color:inherit;text-decoration:underline" href="https://csrc.nist.gov/pubs/sp/800/90/c/final" target="_blank" rel="noopener noreferrer">SP 800-90C final (25 September 2025)</a>. Reviewed 12 October 2026.</p></section>
-</main>
-
-      <section class="honesty" aria-labelledby="honesty-heading">
-        <h2 id="honesty-heading">What this lab does not establish</h2>
-        <ul class="honesty-list" role="list" id="honesty-list"></ul>
-      </section>
+        <section class="honesty" aria-labelledby="honesty-heading">
+          <h2 id="honesty-heading">What this lab does not establish</h2>
+          <ul class="honesty-list" role="list" id="honesty-list"></ul>
+        </section>
+      </main>
 
       <!-- BEGIN GENERATED FURTHER READING -->
 
